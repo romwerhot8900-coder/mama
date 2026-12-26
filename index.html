@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Секретное сообщение</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 420px;
+      padding: 35px 25px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 25px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      color: #e91e63;
+      margin-bottom: 20px;
+    }
+
+    .heart {
+      font-size: 100px;
+      animation: beat 1s infinite;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @keyframes beat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 30px;
+      background: #e91e63;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #c2185b;
+      transform: scale(1.05);
+    }
+
+    #message {
+      display: none;
+      margin-top: 25px;
+      color: #e91e63;
+      font-size: 27px;
+      font-weight: bold;
+      animation: appear 0.8s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .sparkle {
+      position: fixed;
+      color: white;
+      font-size: 25px;
+      animation: fly 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fly {
+      from {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-120px) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Секретное сообщение 💌</h1>
+
+    <div class="heart">❤️</div>
+
+    <button onclick="showMessage()">
+      Нажми сюда
+    </button>
+
+    <div id="message">
+      Твоя мама лучшая! 💖
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("message").style.display = "block";
+
+      for (let i = 0; i < 15; i++) {
+        const sparkle = document.createElement("div");
+
+        sparkle.className = "sparkle";
+        sparkle.textContent = Math.random() > 0.5 ? "💖" : "✨";
+
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => {
+          sparkle.remove();
+        }, 3000);
+      }
+    }
+  </script>
+</body>
+</html>
