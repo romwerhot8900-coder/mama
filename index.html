@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Секретное сообщение</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Для тебя ❤️</title>
 
   <style>
     * {
@@ -13,141 +13,140 @@
     body {
       margin: 0;
       min-height: 100vh;
+      padding: 32px 18px;
       display: flex;
       justify-content: center;
       align-items: center;
+      background: #080808;
+      color: #f2eeee;
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-      overflow: hidden;
     }
 
-    .card {
-      width: 90%;
-      max-width: 420px;
-      padding: 35px 25px;
+    main {
+      width: min(100%, 680px);
       text-align: center;
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 25px;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
     }
 
-    h1 {
-      color: #e91e63;
-      margin-bottom: 20px;
-    }
-
-    .heart {
-      font-size: 100px;
-      animation: beat 1s infinite;
+    .heart-button {
+      border: 0;
+      background: none;
       cursor: pointer;
-      user-select: none;
+      color: #ff3972;
+      font-size: 92px;
+      line-height: 1;
+      filter: drop-shadow(0 0 18px #ff397277);
+      animation: heartbeat 1.15s infinite;
+      transition: transform 0.25s;
     }
 
-    @keyframes beat {
-      0%, 100% {
-        transform: scale(1);
-      }
-
-      50% {
-        transform: scale(1.15);
-      }
+    .heart-button:hover {
+      transform: scale(1.12);
     }
 
-    button {
-      margin-top: 25px;
-      padding: 14px 24px;
-      border: none;
-      border-radius: 30px;
-      background: #e91e63;
-      color: white;
-      font-size: 18px;
-      cursor: pointer;
-      transition: 0.3s;
+    .hint {
+      margin: 14px 0 28px;
+      color: #c9bfc0;
+      font-size: 16px;
     }
 
-    button:hover {
-      background: #c2185b;
-      transform: scale(1.05);
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      12% { transform: scale(1.13); }
+      24% { transform: scale(1); }
+      36% { transform: scale(1.1); }
+      48% { transform: scale(1); }
     }
 
-    #message {
+    .message {
       display: none;
-      margin-top: 25px;
-      color: #e91e63;
-      font-size: 27px;
-      font-weight: bold;
-      animation: appear 0.8s ease;
+      padding: 27px;
+      border: 1px solid #51292c;
+      border-radius: 19px;
+      background: #101010;
+      text-align: left;
+      font-size: clamp(17px, 3.5vw, 20px);
+      line-height: 1.55;
+      box-shadow: 0 0 30px #ff39720b;
+    }
+
+    .message.show {
+      display: block;
+      animation: appear 0.8s ease both;
+    }
+
+    .message p {
+      margin: 0 0 20px;
+      opacity: 0;
+      animation: text-appear 0.8s ease forwards;
+    }
+
+    .message p:nth-child(2) {
+      animation-delay: 0.7s;
+    }
+
+    .message p:last-child {
+      margin-bottom: 0;
     }
 
     @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.8);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .sparkle {
-      position: fixed;
-      color: white;
-      font-size: 25px;
-      animation: fly 3s linear forwards;
-      pointer-events: none;
+    @keyframes text-appear {
+      to { opacity: 1; }
     }
 
-    @keyframes fly {
-      from {
-        opacity: 1;
-        transform: translateY(0) rotate(0deg);
+    @media (max-width: 480px) {
+      .message {
+        padding: 21px;
       }
 
-      to {
-        opacity: 0;
-        transform: translateY(-120px) rotate(360deg);
+      .heart-button {
+        font-size: 78px;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="card">
-    <h1>Секретное сообщение 💌</h1>
-
-    <div class="heart">❤️</div>
-
-    <button onclick="showMessage()">
-      Нажми сюда
+  <main>
+    <button class="heart-button" id="heart" aria-label="Показать послание">
+      ❤️
     </button>
+    <div class="hint" id="hint">Нажми на сердечко</div>
 
-    <div id="message">
-      Твоя мама лучшая! 💖
-    </div>
-  </div>
+    <section class="message" id="message">
+      <p>
+        Мне очень хочется, чтобы ты знала, как сильно ты мне дорога.
+        Словами трудно описать всё, что я к тебе чувствую, ведь ты стала
+        для меня по-настоящему родным человеком. Я искренне дорожу каждой
+        секундой рядом с тобой, каждым твоим сообщением и улыбкой. Мне
+        важно, чтобы ты никогда не сомневалась в моих чувствах: я люблю
+        тебя любой — весёлой, серьёзной, уставшей или злой, и всегда буду
+        рядом, кот 🫶
+      </p>
+
+      <p>
+        Я хочу поддерживать тебя, радоваться твоим успехам и быть опорой
+        в трудные дни. Для меня главное, чтобы у тебя всё было хорошо и
+        ты всегда чувствовала мою заботу. Спасибо за то, что ты есть в
+        моей жизни. Ты для меня очень много значишь, и я безумно тебя
+        люблю 💗
+      </p>
+    </section>
+  </main>
 
   <script>
-    function showMessage() {
-      document.getElementById("message").style.display = "block";
+    const heart = document.getElementById("heart");
+    const message = document.getElementById("message");
+    const hint = document.getElementById("hint");
 
-      for (let i = 0; i < 15; i++) {
-        const sparkle = document.createElement("div");
-
-        sparkle.className = "sparkle";
-        sparkle.textContent = Math.random() > 0.5 ? "💖" : "✨";
-
-        sparkle.style.left = Math.random() * 100 + "vw";
-        sparkle.style.top = Math.random() * 100 + "vh";
-
-        document.body.appendChild(sparkle);
-
-        setTimeout(() => {
-          sparkle.remove();
-        }, 3000);
-      }
-    }
+    heart.addEventListener("click", () => {
+      message.classList.add("show");
+      hint.textContent = "От всего сердца ❤️";
+      heart.setAttribute("aria-label", "Послание открыто");
+    });
   </script>
 </body>
 </html>
